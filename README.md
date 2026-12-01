@@ -42,6 +42,37 @@ python tools\kb.py mcp
 
 MCP 模式会自动检测索引文件变化：新建/修改笔记后只要执行一次 `index`，**正在运行的 agent 会话无需重启**即可检索到新内容。
 
+## 人怎么直接看（不靠 AI）
+
+三种方式，按省事程度排：
+
+**1. 单文件网页（推荐，双击就看）**
+
+```powershell
+python tools\site.py            # 生成 .kb\site.html
+python tools\site.py --open     # 生成并直接打开
+```
+
+左边目录树、右边正文、顶部搜索（中文直接搜），搜索走的是和 `kb.py` 同一套 BM25 索引，
+点结果直接跳到对应小节。产物是**一个自包含的 HTML**（约 80 KB），不依赖 Python/Node/网络，
+发给别人或拷进内网都能直接打开。
+
+搜索直链可以分享：`file:///.../.kb/site.html#q=codex 内网`
+
+**2. 局域网共享给同事**
+
+```powershell
+python tools\site.py --serve            # 默认 8765 端口
+# 终端会打印 http://<你的内网IP>:8765/.kb/site.html
+```
+
+**3. Obsidian 直接开目录**
+
+把 `knowledge-base` 文件夹作为 vault 打开即可，笔记本来就全是 Markdown；写用 Obsidian，查用网页/AI。
+
+> 只是想在仓库里翻：GitHub / Gitee 的网页版也能直接渲染这些 Markdown。
+
+
 ## 每日工作流（待办 + 总结）
 
 每天一页 `journal/YYYY-MM-DD.md`，模板在 `templates/daily.md`。早上排、白天记、下班收：
